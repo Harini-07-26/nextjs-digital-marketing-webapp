@@ -5,6 +5,7 @@ import Script from 'next/script';
 
 import Navbar from '../components/navbar';
 import { Footer } from '../components/footer';
+import { AuthProvider } from '../components/auth/AuthProvider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -89,11 +90,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </>
         )}
 
-        <Navbar />
+        <AuthProvider>
+          <Navbar />
 
-        {children}
+          {children}
 
-        <Footer />
+          <Footer />
+        </AuthProvider>
       </body>
     </html>
   );

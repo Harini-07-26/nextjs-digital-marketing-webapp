@@ -2,9 +2,13 @@
 
 import { motion } from 'framer-motion';
 
-const Loader = () => {
+interface LoaderProps {
+  label?: string;
+}
+
+const Loader = ({ label = 'GROWING...' }: LoaderProps) => {
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-background/90 backdrop-blur-md">
       {/* Background grid */}
       <div
         className="absolute inset-0 opacity-30"
@@ -82,14 +86,14 @@ const Loader = () => {
 
         {/* Loading text */}
         <motion.p
-          className="mt-2 text-xs tracking-widest text-muted-foreground"
+          className="mt-2 text-xs tracking-widest text-muted-foreground uppercase"
           animate={{ opacity: [0.4, 1, 0.4] }}
           transition={{
             duration: 1.5,
             repeat: Infinity
           }}
         >
-          GROWING...
+          {label}
         </motion.p>
 
         {/* Progress bar */}

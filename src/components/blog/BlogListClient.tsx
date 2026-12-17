@@ -1,18 +1,57 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, ArrowRight, Clock, Calendar, Search } from 'lucide-react';
+import {
+  MessageSquare,
+  ArrowRight,
+  Clock,
+  Calendar,
+  Search,
+  PenSquare,
+  Pencil,
+  Trash2
+} from 'lucide-react';
 import { BlogPost } from '@/src/data/blogs';
 import BlogImage from './BlogImage';
+import CreateBlogModal from './CreateBlogModal';
+import Loader from '../common/Loader';
+import { useAuth } from '../auth/AuthProvider';
 
 interface BlogListClientProps {
   posts: BlogPost[];
 }
 
 export default function BlogListClient({ posts }: BlogListClientProps) {
-  const categories = ['All Posts', ...(Array.from(new Set(posts.map((p) => p.category).filter(Boolean))) as string[])];
+  const router = useRouter();
+  const { user } = useAuth();
+  const [createdPosts, setCreatedPosts] = useState<BlogPost[]>([]);
+  const [deletedIds, setDeletedIds] = useState<string[]>([]);
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const canManage = Boolean(user?.isAdmin && user?.canManageBlogs);
+
+  const blogPostsState = useMemo(() => {
+    const deletedSet = new Set(deletedIds);
+    const createdMap = new Map(createdPosts.map((p) => [p.slug, p]));
+    const updatedFromServer = posts
+      .filter((p) => !deletedSet.has(p.id))
+      .map((p) => createdMap.get(p.slug) || p);
+    const serverSlugs = new Set(posts.map((p) => p.slug));
+    const brandNewLocal = createdPosts.filter(
+      (p) => !serverSlugs.has(p.slug) && !deletedSet.has(p.id)
+    );
+    return [...brandNewLocal, ...updatedFromServer];
+  }, [createdPosts, deletedIds, posts]);
+
+  const categories = [
+    'All Posts',
+    ...(Array.from(new Set(blogPostsState.map((p) => p.category).filter(Boolean))) as string[])
+  ];
   const [selectedCategory, setSelectedCategory] = useState('All Posts');
   const [searchQuery, setSearchQuery] = useState('');
   const [isPending, startTransition] = useTransition();
@@ -23,7 +62,45 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
     });
   };
 
-  const filteredPosts = posts.filter((post) => {
+  const handleCreateBlogClick = () => {
+    if (!canManage) return;
+    setEditingPost(null);
+    setCreateModalOpen(true);
+  };
+
+  const handleEditBlogClick = (post: BlogPost) => {
+    if (!canManage) return;
+    setEditingPost(post);
+    setCreateModalOpen(true);
+  };
+
+  const handleDeleteBlogClick = async (post: BlogPost) => {
+    if (!canManage || !post.isDbPost) return;
+    const confirmed = window.confirm(`Are you sure you want to delete "${post.title}"?`);
+    if (!confirmed) return;
+
+    setDeletingId(post.id);
+    try {
+      const res = await fetch(`/api/blogs/${post.id}`, { method: 'DELETE' });
+      if (res.ok) {
+        setDeletedIds((prev) => [...prev, post.id]);
+        setCreatedPosts((prev) => prev.filter((p) => p.id !== post.id));
+        router.refresh();
+      }
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const handleBlogPublished = (savedPost: BlogPost, isEdit?: boolean) => {
+    setCreatedPosts((prev) => [savedPost, ...prev.filter((p) => p.slug !== savedPost.slug)]);
+    if (!isEdit) {
+      setSelectedCategory('All Posts');
+      setSearchQuery('');
+    }
+  };
+
+  const filteredPosts = blogPostsState.filter((post) => {
     const matchesCategory = selectedCategory === 'All Posts' || post.category === selectedCategory;
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -34,17 +111,17 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
   return (
     <div className="space-y-10">
-      {/* Search & Filter Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+      {/* Search, Filter & Create Blog Bar */}
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
         {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
           {categories.map((category) => {
             const isActive = selectedCategory === category;
             return (
               <button
                 key={category}
                 onClick={() => handleCategoryChange(category)}
-                className={`relative rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                className={`relative rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-[0_0_20px_hsl(var(--primary)_/_0.4)]'
                     : 'border border-border/70 bg-card/50 text-muted-foreground hover:border-primary/40 hover:text-foreground hover:bg-card'
@@ -56,20 +133,34 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
           })}
         </div>
 
-        {/* Search Input with inline loader indicator */}
-        <div className="relative w-full md:w-72">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search articles..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-xl border border-border/70 bg-card/50 pl-10 pr-10 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
-          />
-          {isPending && (
-            <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
-              <div className="h-3.5 w-3.5 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
-            </div>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
+          {/* Search Input with inline loader indicator */}
+          <div className="relative w-full sm:w-64 md:w-72">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search articles..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full rounded-xl border border-border/70 bg-card/50 pl-10 pr-10 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-colors"
+            />
+            {isPending && (
+              <div className="absolute right-3.5 top-1/2 -translate-y-1/2">
+                <div className="h-3.5 w-3.5 rounded-full border-2 border-primary/30 border-t-primary animate-spin" />
+              </div>
+            )}
+          </div>
+
+          {/* Create a Blog Button (Admin Only) */}
+          {canManage && (
+            <button
+              type="button"
+              onClick={handleCreateBlogClick}
+              className="btn-primary-gradient inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer"
+            >
+              <PenSquare className="h-4 w-4 shrink-0" />
+              <span>Create a Blog</span>
+            </button>
           )}
         </div>
       </div>
@@ -141,12 +232,35 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 </div>
 
                 {/* Card Footer */}
-                <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4 text-xs sm:text-sm">
-                  {/* Comments Count */}
-                  <div className="flex items-center gap-1.5 text-primary font-medium">
-                    <MessageSquare className="h-4 w-4" />
-                    <span>{post.commentsCount} Comments</span>
-                  </div>
+                <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4 text-xs sm:text-sm gap-2">
+                  {/* Comments Count or Admin Manage Controls */}
+                  {canManage && post.isDbPost ? (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleEditBlogClick(post)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary hover:bg-primary/20 cursor-pointer"
+                        title="Edit blog"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteBlogClick(post)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-red-500/40 bg-red-500/10 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/20 cursor-pointer"
+                        title="Delete blog"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5 text-primary font-medium">
+                      <MessageSquare className="h-4 w-4" />
+                      <span>{post.commentsCount} Comments</span>
+                    </div>
+                  )}
 
                   {/* Read More Link */}
                   <Link
@@ -172,11 +286,27 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               setSelectedCategory('All Posts');
               setSearchQuery('');
             }}
-            className="mt-4 rounded-xl border border-primary/50 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors"
+            className="mt-4 rounded-xl border border-primary/50 bg-primary/10 px-4 py-2 text-xs font-semibold text-primary hover:bg-primary/20 transition-colors cursor-pointer"
           >
             Reset Filters
           </button>
         </div>
+      )}
+
+      {deletingId && <Loader label="DELETING BLOG..." />}
+
+      {/* Create / Edit Blog Modal (Admin Only) */}
+      {canManage && (
+        <CreateBlogModal
+          key={editingPost?.id ?? (createModalOpen ? 'create-open' : 'create-closed')}
+          isOpen={createModalOpen}
+          editingPost={editingPost}
+          onClose={() => {
+            setCreateModalOpen(false);
+            setEditingPost(null);
+          }}
+          onPublished={handleBlogPublished}
+        />
       )}
     </div>
   );

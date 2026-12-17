@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { blogPosts } from '@/src/data/blogs';
+import { getAllBlogs } from '@/lib/blogs';
 import BlogListClient from '@/src/components/blog/BlogListClient';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Blogs & Insights | Digital Marketing Agency in Chennai',
@@ -20,7 +22,9 @@ export const metadata: Metadata = {
   }
 };
 
-export default function BlogListingPage() {
+export default async function BlogListingPage() {
+  const posts = await getAllBlogs();
+
   return (
     <main className="relative min-h-screen bg-background text-foreground transition-colors duration-300 overflow-hidden">
       {/* 🌌 Star Field & Ambient Glow matching application theme */}
@@ -79,7 +83,7 @@ export default function BlogListingPage() {
       {/* Blog Cards Section */}
       <section className="relative z-10 py-12 sm:py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <BlogListClient posts={blogPosts} />
+          <BlogListClient posts={posts} />
         </div>
       </section>
     </main>

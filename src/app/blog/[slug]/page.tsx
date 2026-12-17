@@ -2,8 +2,11 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Calendar, Clock, CheckCircle2, Sparkles, MessageSquare } from 'lucide-react';
-import { blogPosts, getBlogPostBySlug } from '@/src/data/blogs';
+import { blogPosts } from '@/src/data/blogs';
+import { getAllBlogs, getBlogBySlug } from '@/lib/blogs';
 import BlogImage from '@/src/components/blog/BlogImage';
+
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -17,7 +20,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) {
     return {
@@ -52,14 +55,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) {
     notFound();
   }
 
   // Related posts
-  const relatedPosts = blogPosts.filter((p) => p.id !== post.id).slice(0, 2);
+  const allPosts = await getAllBlogs();
+  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
 
   return (
     <main className="relative min-h-screen bg-background text-foreground transition-colors duration-300 overflow-hidden pt-28 pb-20">

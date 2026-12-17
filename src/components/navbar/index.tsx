@@ -4,7 +4,20 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X, ChevronDown, ChevronRight, Search, Globe, Target, Megaphone, FileText, Code2 } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ChevronDown,
+  ChevronRight,
+  Search,
+  Globe,
+  Target,
+  Megaphone,
+  FileText,
+  Code2,
+  LogOut
+} from 'lucide-react';
+import { useAuth } from '../auth/AuthProvider';
 
 interface ServiceMenuItem {
   title: string;
@@ -50,11 +63,11 @@ const navLinks = [
   { id: 2, href: '/#why-growthvoice', label: 'Why GrowthVoice' },
   { id: 4, href: '/#industries', label: 'Industries' },
   { id: 5, href: '/#testimonials', label: 'Testimonials' },
-  { id: 6, href: '/blog', label: 'Blog' },
-  { id: 7, href: '/#contact', label: 'Contact Us' }
+  { id: 6, href: '/blog', label: 'Blog' }
 ];
 
 const Navbar = () => {
+  const { user, isLoading: authLoading, isLoggingOut, logout } = useAuth();
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -153,9 +166,9 @@ const Navbar = () => {
           <Link
             href="/"
             className="
-        absolute left-1/2 top-1/2
-        -translate-x-1/2 -translate-y-1/2
         flex items-center gap-2.5
+        sm:absolute sm:left-1/2 sm:top-1/2
+        sm:-translate-x-1/2 sm:-translate-y-1/2
         lg:static
         lg:translate-x-0
         lg:translate-y-0
@@ -171,7 +184,7 @@ const Navbar = () => {
               width={190}
               height={50}
               priority
-              className="h-auto w-[150px] sm:w-[170px] lg:w-[190px]"
+              className="h-auto w-[132px] sm:w-[165px] lg:w-[190px]"
             />
           </Link>
 
@@ -258,11 +271,38 @@ const Navbar = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="ml-auto flex items-center gap-2.5 sm:gap-3">
+          <div className="ml-auto flex items-center gap-2 sm:gap-2.5">
+            {/* Admin Session Controls (visible only when admin is logged in) */}
+            {!authLoading && user?.isAdmin && (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/10 px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary/15 max-w-[140px] sm:max-w-[210px]"
+                  title={`Hi, ${user.fullName}`}
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+                    {user.fullName.charAt(0).toUpperCase()}
+                  </span>
+                  <span className="truncate">Hi, {user.fullName}</span>
+                </Link>
+                <button
+                  type="button"
+                  disabled={isLoggingOut}
+                  onClick={logout}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border/80 bg-secondary/40 px-2 sm:px-3 py-2 text-xs font-semibold text-foreground/90 transition-all hover:border-red-500/50 hover:text-red-400 disabled:opacity-60 cursor-pointer"
+                  title="Sign out"
+                  aria-label="Logout"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Logout</span>
+                </button>
+              </div>
+            )}
+
             {/* Desktop Get Started */}
             <Link
               href="/#contact"
-              className="btn-primary-gradient hidden px-4 py-2 text-xs sm:inline-block sm:px-5 sm:py-2.5 sm:text-sm lg:px-6 lg:py-3"
+              className="btn-primary-gradient hidden px-4 py-2 text-xs md:inline-block md:px-5 md:py-2.5 md:text-sm lg:px-6 lg:py-3"
             >
               Get Started
             </Link>
@@ -376,11 +416,39 @@ const Navbar = () => {
                     </Link>
                   );
                 })}
-                {/* Mobile Get Started Link */}
+                {/* Mobile Admin Session & Get Started Actions */}
+                {user?.isAdmin && (
+                  <div className="mt-2 flex items-center justify-between rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 sm:hidden">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                        {user.fullName.charAt(0).toUpperCase()}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-foreground">Hi, {user.fullName}</p>
+                        {user.maskedEmail && (
+                          <p className="truncate text-[11px] text-muted-foreground">{user.maskedEmail}</p>
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={isLoggingOut}
+                      onClick={() => {
+                        closeMobileMenu();
+                        logout();
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-border/80 bg-secondary/60 px-3 py-1.5 text-xs font-semibold text-foreground hover:text-red-400 disabled:opacity-60 cursor-pointer"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                )}
+
                 <Link
                   href="/#contact"
                   onClick={closeMobileMenu}
-                  className="btn-primary-gradient mt-2 text-center text-sm font-semibold py-3 sm:hidden"
+                  className="btn-primary-gradient mt-2 text-center text-sm font-semibold py-3 md:hidden"
                 >
                   Get Started
                 </Link>
