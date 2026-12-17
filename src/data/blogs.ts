@@ -52,6 +52,7 @@ export interface BlogPost {
   readTime?: string;
   excerpt: string;
   tags?: string[];
+  isDbPost?: boolean;
   content: BlogContent;
 }
 

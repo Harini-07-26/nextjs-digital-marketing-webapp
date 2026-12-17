@@ -18,6 +18,13 @@ export default function BlogImage({
   ...rest
 }: BlogImageProps) {
   const [isLoading, setIsLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  const fallbackSrc = '/blogs/ai_powered_digital_marketing_10_strategies_for_2027.jpg';
+  const resolvedSrc = !src || hasError ? fallbackSrc : src;
+  const isDataOrExternal =
+    typeof resolvedSrc === 'string' &&
+    (resolvedSrc.startsWith('data:') || resolvedSrc.startsWith('http://') || resolvedSrc.startsWith('https://'));
 
   return (
     <div className={`relative overflow-hidden ${containerClassName}`}>
@@ -29,15 +36,20 @@ export default function BlogImage({
       )}
 
       <Image
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         {...(fill ? { fill: true } : {})}
         sizes={sizes}
         priority={priority}
+        unoptimized={isDataOrExternal}
         className={`transition-opacity duration-500 ${
           isLoading ? 'opacity-0 scale-98' : 'opacity-100 scale-100'
         } ${className}`}
         onLoad={() => setIsLoading(false)}
+        onError={() => {
+          setHasError(true);
+          setIsLoading(false);
+        }}
         {...rest}
       />
     </div>
