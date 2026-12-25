@@ -191,6 +191,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
           {/* Structured Sections */}
           {post.content.sections?.map((section, sIndex) => {
             const isConclusion = section.heading.toLowerCase().includes('conclusion');
+            const isFinalThoughts = section.heading.includes('Final Thoughts');
             return (
               <div key={sIndex} className="pt-6">
                 <h2 className="font-display text-lg sm:text-xl font-bold text-foreground mb-4 flex items-center gap-2.5">
@@ -202,7 +203,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
                   if (typeof block === 'string') {
                     return (
                       <p key={bIndex} className="mb-4 leading-relaxed text-muted-foreground">
-                        {isConclusion ? renderConclusionText(block) : block}
+                        {isConclusion || isFinalThoughts ? renderConclusionText(block) : block}
                       </p>
                     );
                   }
@@ -210,7 +211,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
                   if (block.type === 'paragraph') {
                     return (
                       <p key={bIndex} className="mb-4 leading-relaxed text-muted-foreground">
-                        {isConclusion ? renderConclusionText(block.text) : block.text}
+                        {isConclusion || isFinalThoughts ? renderConclusionText(block.text) : block.text}
                       </p>
                     );
                   }
