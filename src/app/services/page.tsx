@@ -4,7 +4,7 @@ import ServicesLandingClient from '@/src/components/services-landing/ServicesLan
 import { digitalMarketingServices } from '@/src/data/services-landing';
 
 export const metadata: Metadata = {
-  title: 'Digital Marketing Services for Business Growth | GrowthVoice',
+  title: 'Our Services for Business Growth | GrowthVoice',
   description:
     'Build your online presence with GrowthVoice. Explore practical marketing solutions for visibility, customer engagement, lead generation, and business growth.',
   alternates: {

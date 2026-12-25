@@ -71,8 +71,7 @@ export default function ServicesLandingClient() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.18]"
             >
-              Digital Marketing Services to Build Visibility,{' '}
-              <span className="gradient-text">Generate Leads, and Drive Growth</span>
+              Our Services to Build Visibility, <span className="gradient-text">Generate Leads, and Drive Growth</span>
             </motion.h1>
 
             {/* Subtitle Paragraphs from Word Doc */}
@@ -157,7 +156,7 @@ export default function ServicesLandingClient() {
               Connected Marketing Solutions
             </span>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-              Our Digital <span className="gradient-text">Marketing Services</span>
+              Our<span className="gradient-text"> Services</span>
             </h2>
             <p className="mt-4 text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
               Every business has different marketing requirements. Some need stronger search visibility, while others
