@@ -1253,6 +1253,675 @@ export const blogPosts: BlogPost[] = [
         }
       ]
     }
+  },
+  {
+    id: '3',
+    slug: 'top-10-digital-marketing-strategies-to-implement-in-2027',
+    title: 'Top 10 Digital Marketing Strategies to Implement in 2027',
+    author: 'Harini',
+    date: 'December 25, 2026',
+    image: '/blogs/top_10_digital_marketing_strategies_2027.jpg',
+    commentsCount: 0,
+    category: 'Digital Marketing',
+    readTime: '15 min read',
+    excerpt:
+      'Explore the top 10 digital marketing strategies for 2027, including AI-powered marketing, GEO, SEO, video, social media, automation, first-party data, influencer marketing and performance optimisation.',
+    tags: [
+      'Digital Marketing 2027',
+      'AI-Powered Marketing',
+      'Generative Engine Optimization',
+      'GEO',
+      'SEO Strategy',
+      'Social Media Marketing',
+      'Video Marketing',
+      'Marketing Automation',
+      'First-Party Data',
+      'Influencer Marketing',
+      'Performance Marketing',
+      'Conversion Rate Optimization'
+    ],
+    content: {
+      paragraphs: [
+        {
+          type: 'paragraph',
+          text: 'Digital marketing is evolving faster than ever. Artificial intelligence, changing search experiences, social media discovery and increasingly personalised customer journeys are transforming how businesses attract and engage customers. Strategies that worked a few years ago may no longer deliver the same results in 2027.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Today, customers discover brands through multiple channels, including Google Search, AI assistants, social media platforms, online communities, video content and messaging applications. They expect relevant information, personalised experiences and quick responses before making purchasing decisions.'
+        },
+        {
+          type: 'paragraph',
+          text: 'For businesses, this means digital marketing is no longer just about generating website traffic. It is about building visibility across digital platforms, earning customer trust, attracting qualified leads and converting online interactions into measurable business growth.'
+        },
+        {
+          type: 'paragraph',
+          text: 'Whether you run a startup, small business or established company, adopting the right digital marketing strategies can help you remain competitive.'
+        },
+        {
+          type: 'paragraph',
+          text: 'In this guide, we explore the top 10 digital marketing strategies to implement in 2027, including AI-powered marketing, SEO, Generative Engine Optimization (GEO), social media marketing, automation and data-driven advertising.'
+        }
+      ],
+      sections: [
+        {
+          heading: '1. AI-Powered Digital Marketing',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Artificial intelligence is becoming an essential part of modern digital marketing. In 2027, businesses can use AI to improve campaign planning, understand customer behaviour, generate content ideas, analyse marketing performance and automate repetitive activities.'
+            },
+            {
+              type: 'paragraph',
+              text: 'AI-powered digital marketing helps marketing teams process information faster and make more informed decisions. Instead of spending hours analysing campaign data manually, marketers can use AI tools to identify patterns, discover audience interests and find opportunities for improvement.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, AI can help businesses analyse customer search behaviour, identify relevant keywords, create advertising variations, segment audiences and recommend content topics.'
+            },
+            {
+              type: 'paragraph',
+              text: 'However, successful AI marketing requires more than simply generating content using AI tools. Businesses must combine automation with human creativity, industry knowledge and brand understanding.'
+            },
+            {
+              type: 'bold',
+              text: 'How to implement AI-powered marketing in 2027:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Use AI tools for keyword research and content planning.',
+                'Analyse customer behaviour to identify audience interests.',
+                'Generate and test different advertising creatives.',
+                'Automate repetitive marketing and reporting tasks.',
+                'Use predictive insights to improve campaign decisions.',
+                'Review AI-generated content for accuracy, originality and brand consistency.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'The objective is to use AI to improve marketing efficiency without losing the human perspective that makes a brand trustworthy.'
+            }
+          ]
+        },
+        {
+          heading: '2. Generative Engine Optimization (GEO) and AI Search Optimization',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Search engine optimisation is expanding beyond traditional search engine rankings. People increasingly use AI-powered search experiences and conversational assistants to discover information, compare services and find business recommendations.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Google AI Overviews, Google AI Mode and other AI-powered search experiences are changing how information is presented to users. Instead of browsing multiple websites, users may receive a summarised response with references to relevant sources.'
+            },
+            {
+              type: 'paragraph',
+              text: 'This creates an important opportunity for businesses to improve their visibility in AI-generated answers.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Generative Engine Optimization (GEO) focuses on making website content understandable, useful and credible enough to be considered by generative AI search experiences. AI Search Optimization and Answer Engine Optimization (AEO) are closely related approaches that help businesses improve their presence across AI-driven discovery platforms.'
+            },
+            {
+              type: 'bold',
+              text: 'How to implement GEO and AI Search Optimization:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Publish original, informative and experience-based content.',
+                'Answer important customer questions clearly.',
+                'Use descriptive headings and organised content structures.',
+                'Add relevant statistics, examples and supporting information.',
+                'Build brand authority through credible industry mentions.',
+                'Maintain accurate business information across online platforms.',
+                'Implement relevant structured data and schema markup.',
+                'Strengthen traditional SEO fundamentals, including technical SEO and internal linking.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses should not abandon traditional SEO to focus exclusively on GEO. Strong technical foundations, useful content, relevance and website quality remain important.'
+            },
+            {
+              type: 'paragraph',
+              text: 'The goal is to make your business discoverable wherever potential customers search for information.'
+            }
+          ]
+        },
+        {
+          heading: '3. Search Intent-Based SEO and Helpful Content',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'SEO remains one of the most valuable long-term digital marketing strategies for businesses looking to attract organic traffic. However, successful SEO in 2027 requires a stronger focus on search intent, content quality and user experience.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Search intent refers to the reason behind a user\'s search query. Someone searching for "what is SEO" may want an explanation, while someone searching for "best SEO agency for small businesses" may be comparing service providers.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Creating content that matches these different intentions helps websites attract more relevant visitors.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Instead of targeting keywords simply because they have high search volume, businesses should understand what their target audience wants to learn, compare or purchase.'
+            },
+            {
+              type: 'bold',
+              text: 'Important SEO strategies to implement in 2027:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Conduct keyword research based on search intent.',
+                'Target relevant primary, secondary and long-tail keywords.',
+                'Create comprehensive topic clusters around core services.',
+                'Optimise page titles, meta descriptions and heading structures.',
+                'Improve website loading speed and mobile usability.',
+                'Strengthen internal linking between relevant pages.',
+                'Publish helpful content supported by real experience.',
+                'Regularly update outdated information and broken links.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses should also strengthen their experience, expertise, authoritativeness and trustworthiness (E-E-A-T) signals through credible authorship, accurate information, transparent business details and genuine customer experiences.'
+            },
+            {
+              type: 'paragraph',
+              text: "For example, an SEO agency can create interconnected articles covering technical SEO, local SEO, keyword research, link building and AI search optimisation. This helps users explore related topics while building the website's topical relevance."
+            },
+            {
+              type: 'paragraph',
+              text: 'A well-planned SEO strategy focuses on attracting the right audience rather than chasing rankings alone.'
+            }
+          ]
+        },
+        {
+          heading: '4. Short-Form Video Marketing and Visual Storytelling',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Short-form video continues to be an important format for digital discovery and customer engagement. Platforms such as Instagram Reels, YouTube Shorts and TikTok allow businesses to communicate ideas through short, engaging visual content.'
+            },
+            {
+              type: 'paragraph',
+              text: 'In 2027, businesses should use video marketing to educate audiences, demonstrate products, explain services and build brand recognition.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Video content can make complex information easier to understand. For example, a digital marketing agency can create short videos explaining SEO mistakes, Google algorithm updates, social media tips and AI marketing developments.'
+            },
+            {
+              type: 'paragraph',
+              text: 'The most effective videos are not necessarily the most expensive productions. Clear communication, useful information and an engaging opening can make simple videos valuable to viewers.'
+            },
+            {
+              type: 'bold',
+              text: 'How businesses can use short-form video marketing:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Create educational videos answering common customer questions.',
+                'Share product demonstrations and service explanations.',
+                'Publish industry tips and practical tutorials.',
+                'Repurpose blog articles into short video content.',
+                'Share customer experiences and genuine testimonials.',
+                'Use captions and relevant keywords in video descriptions.',
+                'Include clear calls to action where appropriate.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Consistency is important. Businesses should develop a realistic publishing schedule and review audience retention, engagement, profile visits and enquiries.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Video marketing should support the overall content strategy rather than operate as a completely separate activity.'
+            }
+          ]
+        },
+        {
+          heading: '5. Social SEO and Search-Driven Social Media Marketing',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Social media platforms are becoming important discovery channels. Many users search directly within Instagram, YouTube, TikTok, Pinterest and other platforms to find recommendations, tutorials, products and businesses.'
+            },
+            {
+              type: 'paragraph',
+              text: 'This creates an opportunity for businesses to combine social media marketing with search optimisation.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Social SEO involves improving the discoverability of social media content through relevant keywords, descriptive captions, hashtags, video titles and profile information.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, a person looking for digital marketing advice may search for "SEO tips for small businesses" on YouTube or Instagram rather than immediately visiting Google.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses that create useful, searchable social media content can reach audiences who are actively looking for information.'
+            },
+            {
+              type: 'bold',
+              text: 'Social SEO strategies for 2027:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Research the keywords your audience uses on social platforms.',
+                'Include relevant keywords in captions and video titles.',
+                'Optimise business profile descriptions and service information.',
+                'Create educational posts around frequently asked questions.',
+                'Use relevant hashtags without excessive repetition.',
+                'Publish original content that encourages meaningful engagement.',
+                'Repurpose high-performing website content for social platforms.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Social media marketing should focus on building relationships, not just collecting followers. Engagement quality, audience relevance, brand trust and enquiries are more meaningful indicators of business value.'
+            }
+          ]
+        },
+        {
+          heading: '6. AI-Powered Personalization and Customer Experience',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Customers increasingly expect brands to understand their needs and provide relevant experiences. Generic messages and identical campaigns for every audience may struggle to create meaningful engagement.'
+            },
+            {
+              type: 'paragraph',
+              text: 'AI-powered personalization helps businesses deliver more relevant content, recommendations and marketing messages based on customer interests and interactions.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, an e-commerce business can recommend products based on previous browsing activity. A service provider can segment enquiries based on industry, requirements and buying intent.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Personalization can improve the customer journey by presenting useful information at the right time.'
+            },
+            {
+              type: 'bold',
+              text: 'Ways to implement personalization:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Segment audiences based on interests and behaviour.',
+                'Personalise email marketing campaigns.',
+                'Recommend relevant products and services.',
+                'Create targeted landing pages for different audience groups.',
+                'Use CRM information to improve follow-up communication.',
+                'Deliver relevant content based on customer journey stages.',
+                'Respect customer consent and data preferences.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Personalization should always be transparent and responsible. Businesses must collect and use customer information appropriately and follow applicable privacy requirements.'
+            },
+            {
+              type: 'paragraph',
+              text: 'The objective is to make customer interactions more relevant, helpful and convenient.'
+            }
+          ]
+        },
+        {
+          heading: '7. Marketing Automation and AI Agents',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Marketing automation allows businesses to manage repetitive marketing activities through predefined workflows and intelligent systems. In 2027, AI-powered automation and agentic AI are creating opportunities to coordinate more complex marketing tasks.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Traditional automation can send scheduled emails, assign leads, update CRM records and trigger follow-up messages. AI agents can potentially take on more connected tasks, such as researching information, preparing reports and coordinating workflows, subject to appropriate permissions and human oversight.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For businesses, this can reduce manual effort and improve response times.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, when a potential customer submits an enquiry form, an automated workflow can record the lead, notify the sales team and send an acknowledgement. A human representative can then review the enquiry and provide a suitable response.'
+            },
+            {
+              type: 'bold',
+              text: 'Marketing automation opportunities in 2027:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Automate email marketing sequences.',
+                'Set up lead capture and qualification workflows.',
+                'Connect website forms with CRM platforms.',
+                'Use chatbots for basic customer enquiries.',
+                'Automate campaign performance reports.',
+                'Schedule social media content.',
+                'Use AI agents for supervised research and workflow assistance.',
+                'Create automated customer follow-up processes.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses should begin with simple, measurable workflows before introducing complex AI agents. Human review is particularly important when automation handles customer communication, sensitive information or business-critical decisions.'
+            },
+            {
+              type: 'paragraph',
+              text: 'The best marketing automation strategy combines efficiency with personal customer support.'
+            }
+          ]
+        },
+        {
+          heading: '8. First-Party Data Marketing and Privacy-First Advertising',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Customer data plays an important role in digital marketing. However, businesses must adapt to changing privacy expectations, consent requirements and limitations on third-party tracking.'
+            },
+            {
+              type: 'paragraph',
+              text: 'First-party data refers to information a business collects directly from its customers and audiences through channels such as website forms, email subscriptions, purchases, customer accounts and CRM interactions.'
+            },
+            {
+              type: 'paragraph',
+              text: 'When collected transparently and used responsibly, this information helps businesses understand their customers and create more relevant marketing campaigns.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, a company can use consented email subscription information to share product updates, educational resources and relevant offers.'
+            },
+            {
+              type: 'bold',
+              text: 'First-party data strategies for 2027:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Build permission-based email subscriber lists.',
+                'Use website forms with clear privacy information.',
+                'Maintain accurate and organised CRM records.',
+                'Segment customers based on relevant interactions.',
+                'Track meaningful website conversion events.',
+                'Review consent and data retention practices.',
+                'Use customer information only for appropriate purposes.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses operating in India should also pay attention to applicable requirements under the Digital Personal Data Protection Act and related rules.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Privacy-first marketing is not simply a compliance activity. It helps businesses build customer confidence and develop stronger direct relationships.'
+            }
+          ]
+        },
+        {
+          heading: '9. Influencer Marketing and Creator-Led Brand Building',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Influencer marketing is evolving from follower-based promotions towards more authentic partnerships and creator-led storytelling.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Customers often value recommendations, practical demonstrations and genuine experiences when evaluating brands. This makes relevant creators an important part of modern digital marketing.'
+            },
+            {
+              type: 'paragraph',
+              text: 'In 2027, businesses should look beyond celebrity influencers and consider micro-influencers, niche experts, industry professionals and customer creators.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, a skincare brand may collaborate with a beauty creator who regularly publishes educational skincare content. A software company may partner with an industry expert who can demonstrate how its solution addresses real business challenges.'
+            },
+            {
+              type: 'paragraph',
+              text: "The creator's audience relevance and credibility can be more valuable than follower count alone."
+            },
+            {
+              type: 'bold',
+              text: 'How to implement creator marketing:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Identify creators who reach your target audience.',
+                'Evaluate content quality and audience engagement.',
+                'Build long-term partnerships where appropriate.',
+                'Encourage authentic product and service demonstrations.',
+                'Set clear campaign objectives and deliverables.',
+                'Track referral traffic, enquiries and conversions.',
+                'Disclose paid partnerships according to applicable requirements.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses should treat influencer marketing as a relationship-building strategy rather than a one-time promotional activity.'
+            }
+          ]
+        },
+        {
+          heading: '10. Performance Marketing and Conversion Rate Optimization',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Generating traffic is only one part of digital marketing. Businesses must also convert website visitors, social media audiences and advertising clicks into meaningful enquiries, purchases and customers.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Performance marketing focuses on measurable outcomes through channels such as Google Ads, paid social media campaigns, remarketing and conversion-focused landing pages.'
+            },
+            {
+              type: 'paragraph',
+              text: 'However, successful advertising in 2027 requires more than increasing budgets. Businesses need accurate conversion tracking, relevant audience targeting, compelling creative content and continuous optimisation.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Conversion Rate Optimization (CRO) helps identify and remove obstacles that prevent visitors from completing desired actions.'
+            },
+            {
+              type: 'paragraph',
+              text: 'For example, if a website receives significant traffic but generates very few enquiries, the problem may involve unclear messaging, weak calls to action, slow loading pages or complicated enquiry forms.'
+            },
+            {
+              type: 'bold',
+              text: 'Performance marketing strategies for 2027:'
+            },
+            {
+              type: 'list',
+              items: [
+                'Create campaigns based on specific business objectives.',
+                'Use relevant keywords and audience signals.',
+                'Test different ad creatives and landing pages.',
+                'Implement accurate conversion tracking.',
+                'Optimise campaigns for qualified leads and sales.',
+                'Improve website navigation and mobile experience.',
+                'Use remarketing to reconnect with interested visitors.',
+                'Monitor cost per lead, conversion rate and return on ad spend.'
+              ]
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses should also evaluate marketing incrementality: whether a campaign generates additional conversions that would not otherwise have happened. This provides a more meaningful view of advertising performance than relying only on platform-reported results.'
+            },
+            {
+              type: 'paragraph',
+              text: 'The ultimate objective is to improve marketing efficiency and generate sustainable revenue.'
+            }
+          ]
+        },
+        {
+          heading: 'How to Build an Effective Digital Marketing Strategy in 2027',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Understanding digital marketing trends is important, but businesses need a clear implementation plan to achieve meaningful results.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Rather than adopting every new tool or platform immediately, start by identifying your business goals, target audience and available resources.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Follow these practical steps:'
+            },
+            {
+              type: 'bold',
+              text: '1. Define clear marketing objectives'
+            },
+            {
+              type: 'paragraph',
+              text: 'Decide whether your priority is brand awareness, website traffic, lead generation, customer acquisition or sales growth. Clear objectives help determine which channels and strategies deserve attention.'
+            },
+            {
+              type: 'bold',
+              text: '2. Understand your target audience'
+            },
+            {
+              type: 'paragraph',
+              text: 'Research customer needs, interests, search behaviour and purchasing decisions. Use this information to develop relevant content and campaigns.'
+            },
+            {
+              type: 'bold',
+              text: '3. Strengthen your website and SEO foundation'
+            },
+            {
+              type: 'paragraph',
+              text: 'Improve technical SEO, mobile usability, page experience, content quality and conversion paths. Your website should provide useful information and make it easy for visitors to take action.'
+            },
+            {
+              type: 'bold',
+              text: '4. Combine organic and paid marketing'
+            },
+            {
+              type: 'paragraph',
+              text: 'Use SEO and content marketing to build long-term visibility while using paid advertising to reach relevant audiences and test campaign opportunities.'
+            },
+            {
+              type: 'bold',
+              text: '5. Integrate AI and automation responsibly'
+            },
+            {
+              type: 'paragraph',
+              text: 'Identify repetitive tasks that can benefit from AI and automation. Maintain human oversight for quality, accuracy and customer experience.'
+            },
+            {
+              type: 'bold',
+              text: '6. Measure performance regularly'
+            },
+            {
+              type: 'paragraph',
+              text: 'Monitor organic traffic, qualified enquiries, conversion rates, customer acquisition costs and revenue contribution. Use analytics insights to improve campaigns.'
+            },
+            {
+              type: 'bold',
+              text: '7. Continuously test and improve'
+            },
+            {
+              type: 'paragraph',
+              text: 'Digital marketing is not a one-time activity. Review performance, test new ideas and adjust your strategy as customer behaviour and technology evolve.'
+            }
+          ]
+        },
+        {
+          heading: 'Final Thoughts',
+          body: [
+            {
+              type: 'paragraph',
+              text: 'Digital marketing in 2027 will be shaped by artificial intelligence, changing search experiences, personalised customer journeys, social discovery and data-driven decision-making.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses that combine strong SEO fundamentals with AI-powered search optimisation, useful content, social media engagement, responsible automation and measurable advertising will be better positioned to compete in an increasingly digital marketplace.'
+            },
+            {
+              type: 'paragraph',
+              text: 'However, following every new trend is not the answer. The real opportunity lies in selecting strategies that match your audience, business objectives and customer journey.'
+            },
+            {
+              type: 'paragraph',
+              text: 'At GrowthVoice, we believe effective digital marketing starts with understanding your business and building a strategy around measurable growth. From SEO and AI Search Optimization to social media marketing, content marketing and performance advertising, the right combination can help businesses strengthen their online presence and attract qualified customers.'
+            },
+            {
+              type: 'paragraph',
+              text: 'Ready to grow your business online in 2027? Partner with GrowthVoice to build smarter digital marketing strategies, improve online visibility and turn digital opportunities into business growth.'
+            }
+          ]
+        },
+        {
+          heading: 'Frequently Asked Questions (FAQs)',
+          body: [
+            {
+              type: 'bold',
+              text: '1. What are the top digital marketing strategies for 2027?'
+            },
+            {
+              type: 'paragraph',
+              text: 'The top digital marketing strategies for 2027 include AI-powered marketing, Generative Engine Optimization (GEO), search engine optimization, short-form video marketing, social SEO, AI personalization, marketing automation, first-party data marketing, influencer marketing and performance advertising.'
+            },
+            {
+              type: 'bold',
+              text: '2. How is AI changing digital marketing in 2027?'
+            },
+            {
+              type: 'paragraph',
+              text: 'AI is helping businesses improve keyword research, content planning, audience segmentation, campaign optimisation, customer engagement and marketing automation. AI agents are also creating opportunities to coordinate more complex marketing workflows with human supervision.'
+            },
+            {
+              type: 'bold',
+              text: '3. Is SEO still important in 2027?'
+            },
+            {
+              type: 'paragraph',
+              text: 'Yes. SEO remains important because customers continue to use search engines to discover information, products and services. Businesses should combine traditional SEO with AI Search Optimization, GEO and AEO to improve visibility across evolving search experiences.'
+            },
+            {
+              type: 'bold',
+              text: '4. What is Generative Engine Optimization (GEO)?'
+            },
+            {
+              type: 'paragraph',
+              text: "Generative Engine Optimization is the process of improving a brand's visibility in AI-generated responses and recommendations. It involves creating useful content, strengthening brand authority, providing accurate information and making website content easy to understand."
+            },
+            {
+              type: 'bold',
+              text: '5. Which digital marketing strategy is best for small businesses?'
+            },
+            {
+              type: 'paragraph',
+              text: 'The best strategy depends on the business and its target audience. Local SEO, content marketing, social media marketing, Google Business Profile optimisation and targeted advertising can be effective starting points for small businesses.'
+            },
+            {
+              type: 'bold',
+              text: '6. How can businesses use AI for digital marketing?'
+            },
+            {
+              type: 'paragraph',
+              text: 'Businesses can use AI for keyword research, content ideation, customer segmentation, advertising optimisation, predictive analysis, chatbot support and marketing automation. Human review should remain part of the process to maintain quality and accuracy.'
+            },
+            {
+              type: 'bold',
+              text: '7. How can I measure digital marketing success?'
+            },
+            {
+              type: 'paragraph',
+              text: 'Measure performance using relevant metrics such as organic traffic, keyword visibility, qualified leads, conversion rates, customer acquisition costs, engagement and revenue generated. Focus on business outcomes rather than website traffic or follower counts alone.'
+            }
+          ]
+        }
+      ]
+    }
   }
 ];
 
