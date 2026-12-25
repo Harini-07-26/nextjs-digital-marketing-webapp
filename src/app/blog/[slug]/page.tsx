@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const postUrl = `/blog/${post.slug}`;
 
   return {
-    title: `${post.title} | Digital Marketing Agency in Chennai`,
+    title: `${post.title} | GrowthVoice`,
     description: post.excerpt,
     alternates: {
       canonical: postUrl
@@ -51,6 +51,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ]
     }
   };
+}
+
+function renderConclusionText(text: string) {
+  const parts = text.split(/(GrowthVoice)/g);
+  return parts.map((part, idx) =>
+    part === 'GrowthVoice' ? (
+      <Link key={idx} href="/" className="font-semibold text-primary hover:underline cursor-pointer transition-colors">
+        GrowthVoice
+      </Link>
+    ) : (
+      part
+    )
+  );
 }
 
 export default async function BlogPostDetailPage({ params }: PageProps) {
@@ -176,149 +189,152 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
           })}
 
           {/* Structured Sections */}
-          {post.content.sections?.map((section, sIndex) => (
-            <div key={sIndex} className="pt-6">
-              <h2 className="font-display text-lg sm:text-xl font-bold text-foreground mb-4 flex items-center gap-2.5">
-                <span className="h-6 w-1 rounded-full bg-primary" />
-                {section.heading}
-              </h2>
+          {post.content.sections?.map((section, sIndex) => {
+            const isConclusion = section.heading.toLowerCase().includes('conclusion');
+            return (
+              <div key={sIndex} className="pt-6">
+                <h2 className="font-display text-lg sm:text-xl font-bold text-foreground mb-4 flex items-center gap-2.5">
+                  <span className="h-6 w-1 rounded-full bg-primary" />
+                  {section.heading}
+                </h2>
 
-              {section.body.map((block, bIndex) => {
-                if (typeof block === 'string') {
-                  return (
-                    <p key={bIndex} className="mb-4 leading-relaxed text-muted-foreground">
-                      {block}
-                    </p>
-                  );
-                }
-
-                if (block.type === 'paragraph') {
-                  return (
-                    <p key={bIndex} className="mb-4 leading-relaxed text-muted-foreground">
-                      {block.text}
-                    </p>
-                  );
-                }
-
-                if (block.type === 'bold') {
-                  return (
-                    <p key={bIndex} className="font-semibold text-foreground mt-4 mb-2">
-                      {block.text}
-                    </p>
-                  );
-                }
-
-                if (block.type === 'list') {
-                  return (
-                    <div key={bIndex} className="space-y-3 my-4">
-                      {block.items.map((item, iIndex) => {
-                        const isObject = typeof item === 'object' && item !== null;
-                        return (
-                          <div key={iIndex} className="flex items-start gap-3">
-                            <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                            <div className="leading-relaxed text-foreground/90">
-                              {isObject ? (
-                                <>
-                                  <strong className="font-semibold text-foreground">{item.title}: </strong>
-                                  <span className="text-muted-foreground">{item.text}</span>
-                                </>
-                              ) : (
-                                <span className="text-muted-foreground">{item}</span>
-                              )}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  );
-                }
-
-                if (block.type === 'highlight') {
-                  return (
-                    <div
-                      key={bIndex}
-                      className="my-6 rounded-2xl border border-primary/30 bg-primary/5 p-5 backdrop-blur-md"
-                    >
-                      <div className="flex items-start gap-3">
-                        <Sparkles className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <div>
-                          <h4 className="text-xs font-semibold tracking-wider uppercase text-primary mb-1">
-                            {block.title}
-                          </h4>
-                          <p className="leading-relaxed italic text-foreground/90">{block.text}</p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                }
-
-                if (block.type === 'table') {
-                  return (
-                    <div
-                      key={bIndex}
-                      className="my-6 overflow-x-auto rounded-2xl border border-border/70 bg-card/60 backdrop-blur-md shadow-lg"
-                    >
-                      <table className="w-full text-left text-sm">
-                        <thead className="border-b border-border/80 bg-secondary/60 text-foreground font-semibold">
-                          <tr>
-                            {block.headers.map((header, hIdx) => (
-                              <th
-                                key={hIdx}
-                                className="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-primary"
-                              >
-                                {header}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-border/40 text-muted-foreground">
-                          {block.rows.map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-secondary/30 transition-colors">
-                              {row.map((cell, cIdx) => (
-                                <td
-                                  key={cIdx}
-                                  className={`px-5 py-3.5 ${
-                                    cIdx === 0 ? 'font-medium text-foreground whitespace-nowrap' : 'leading-relaxed'
-                                  }`}
-                                >
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  );
-                }
-
-                return null;
-              })}
-
-              {section.list && (
-                <div className="space-y-3 my-4">
-                  {section.list.map((item, lIndex) => {
-                    const isObject = typeof item === 'object' && item !== null;
+                {section.body.map((block, bIndex) => {
+                  if (typeof block === 'string') {
                     return (
-                      <div key={lIndex} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <div className="leading-relaxed text-foreground/90">
-                          {isObject ? (
-                            <>
-                              <strong className="font-semibold text-foreground">{item.title}: </strong>
-                              <span className="text-muted-foreground">{item.text}</span>
-                            </>
-                          ) : (
-                            <span className="text-muted-foreground">{item}</span>
-                          )}
+                      <p key={bIndex} className="mb-4 leading-relaxed text-muted-foreground">
+                        {isConclusion ? renderConclusionText(block) : block}
+                      </p>
+                    );
+                  }
+
+                  if (block.type === 'paragraph') {
+                    return (
+                      <p key={bIndex} className="mb-4 leading-relaxed text-muted-foreground">
+                        {isConclusion ? renderConclusionText(block.text) : block.text}
+                      </p>
+                    );
+                  }
+
+                  if (block.type === 'bold') {
+                    return (
+                      <p key={bIndex} className="font-semibold text-foreground mt-4 mb-2">
+                        {block.text}
+                      </p>
+                    );
+                  }
+
+                  if (block.type === 'list') {
+                    return (
+                      <div key={bIndex} className="space-y-3 my-4">
+                        {block.items.map((item, iIndex) => {
+                          const isObject = typeof item === 'object' && item !== null;
+                          return (
+                            <div key={iIndex} className="flex items-start gap-3">
+                              <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                              <div className="leading-relaxed text-foreground/90">
+                                {isObject ? (
+                                  <>
+                                    <strong className="font-semibold text-foreground">{item.title}: </strong>
+                                    <span className="text-muted-foreground">{item.text}</span>
+                                  </>
+                                ) : (
+                                  <span className="text-muted-foreground">{item}</span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  }
+
+                  if (block.type === 'highlight') {
+                    return (
+                      <div
+                        key={bIndex}
+                        className="my-6 rounded-2xl border border-primary/30 bg-primary/5 p-5 backdrop-blur-md"
+                      >
+                        <div className="flex items-start gap-3">
+                          <Sparkles className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <div>
+                            <h4 className="text-xs font-semibold tracking-wider uppercase text-primary mb-1">
+                              {block.title}
+                            </h4>
+                            <p className="leading-relaxed italic text-foreground/90">{block.text}</p>
+                          </div>
                         </div>
                       </div>
                     );
-                  })}
-                </div>
-              )}
-            </div>
-          ))}
+                  }
+
+                  if (block.type === 'table') {
+                    return (
+                      <div
+                        key={bIndex}
+                        className="my-6 overflow-x-auto rounded-2xl border border-border/70 bg-card/60 backdrop-blur-md shadow-lg"
+                      >
+                        <table className="w-full text-left text-sm">
+                          <thead className="border-b border-border/80 bg-secondary/60 text-foreground font-semibold">
+                            <tr>
+                              {block.headers.map((header, hIdx) => (
+                                <th
+                                  key={hIdx}
+                                  className="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-primary"
+                                >
+                                  {header}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-border/40 text-muted-foreground">
+                            {block.rows.map((row, rIdx) => (
+                              <tr key={rIdx} className="hover:bg-secondary/30 transition-colors">
+                                {row.map((cell, cIdx) => (
+                                  <td
+                                    key={cIdx}
+                                    className={`px-5 py-3.5 ${
+                                      cIdx === 0 ? 'font-medium text-foreground whitespace-nowrap' : 'leading-relaxed'
+                                    }`}
+                                  >
+                                    {cell}
+                                  </td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    );
+                  }
+
+                  return null;
+                })}
+
+                {section.list && (
+                  <div className="space-y-3 my-4">
+                    {section.list.map((item, lIndex) => {
+                      const isObject = typeof item === 'object' && item !== null;
+                      return (
+                        <div key={lIndex} className="flex items-start gap-3">
+                          <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                          <div className="leading-relaxed text-foreground/90">
+                            {isObject ? (
+                              <>
+                                <strong className="font-semibold text-foreground">{item.title}: </strong>
+                                <span className="text-muted-foreground">{item.text}</span>
+                              </>
+                            ) : (
+                              <span className="text-muted-foreground">{item}</span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         {/* Tags */}

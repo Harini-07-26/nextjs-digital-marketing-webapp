@@ -19,16 +19,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://growthvoice.in'),
   title: 'Digital Marketing Agency in Chennai',
   description:
-    'Transform your business with Chennai’s most awarded digital marketing agency. 500+ clients, 12 years, 10x ROI. Get your free strategy session now.',
+    'Grow your business with GrowthVoice, a leading digital marketing agency in Chennai offering AI-powered marketing, SEO, Google Ads, social media, and web solutions.',
   alternates: {
     canonical: '/'
   },
   openGraph: {
     title: 'Digital Marketing Agency in Chennai ',
     description:
-      'Transform your business with Chennai’s most awarded digital marketing agency. 500+ clients, 12 years, 10x ROI. Get your free strategy session now.',
+      'Grow your business with GrowthVoice, a leading digital marketing agency in Chennai offering AI-powered marketing, SEO, Google Ads, social media, and web solutions.',
     url: 'https://growthvoice.in',
-    siteName: 'Growth Voice',
+    siteName: 'GrowthVoice',
     locale: 'en_IN',
     type: 'website'
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Digital Marketing Agency in Chennai',
     description:
-      'Transform your business with Chennai’s most awarded digital marketing agency. 500+ clients, 12 years, 10x ROI. Get your free strategy session now.'
+      'Grow your business with GrowthVoice, a leading digital marketing agency in Chennai offering AI-powered marketing, SEO, Google Ads, social media, and web solutions.'
   },
   robots: {
     index: true,

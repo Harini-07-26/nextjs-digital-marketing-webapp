@@ -240,7 +240,7 @@ const Navbar = () => {
                                   onClick={() => setServicesOpen(false)}
                                   className="group flex items-center gap-3.5 rounded-xl border border-gray-200/90 bg-white p-3 sm:p-3.5 transition-all duration-200 hover:border-[#ea580c]/60 hover:bg-[#ffefe7]/30 hover:shadow-sm dark:border-border/60 dark:bg-card/80 dark:hover:border-primary/50 dark:hover:bg-secondary/60 cursor-pointer"
                                 >
-                                  <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-[#ffefe8] text-[#ea580c] transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#ffe4d6] dark:bg-orange-500/15 dark:text-orange-400">
+                                  <div className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full bg-[#e8f8ee] text-[#16a34a] transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#d1f2df] dark:bg-green-500/15 dark:text-green-400">
                                     <Icon className="h-5 w-5" />
                                   </div>
                                   <span className="text-[13px] sm:text-[14px] xl:text-[15px] font-semibold text-gray-900 dark:text-foreground group-hover:text-[#ea580c] dark:group-hover:text-primary transition-colors leading-snug">
@@ -304,7 +304,7 @@ const Navbar = () => {
               href="/#contact"
               className="btn-primary-gradient hidden px-4 py-2 text-xs md:inline-block md:px-5 md:py-2.5 md:text-sm lg:px-6 lg:py-3"
             >
-              Get Started
+              Contact Us
             </Link>
 
             {/* Mobile Menu Toggle Button */}

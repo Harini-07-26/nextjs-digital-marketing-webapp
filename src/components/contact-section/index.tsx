@@ -126,7 +126,7 @@ const ContactSection = () => {
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
                     <MapPin className="h-4 w-4 text-primary" />
                   </div>
-                  <span className="text-foreground font-medium">Chennai, TN</span>
+                  <span className="text-foreground font-medium">Velachery, Chennai - 600042</span>
                 </div>
               </div>
             </div>

@@ -246,12 +246,12 @@ export default function Hero() {
               >
                 <span className="announcement-badge">
                   <span className="glow-dot" />
-                  Growth Voice
+                  GrowthVoice
                 </span>
               </motion.div>
 
               <TypingHeadingOnScroll
-                textBefore="Digital Marketing Agency"
+                textBefore="Digital Marketing Company in Chennai"
                 textGradient="That Drives Real Business Growth"
               />
               {/* Subtitle */}
@@ -312,7 +312,7 @@ export default function Hero() {
         <div id="our-services" className="pt-12 scroll-mt-20">
           <div className="justify-center items-center text-center px-4">
             <h2 className="mt-6 font-display font-bold leading-tight text-foreground text-2xl sm:text-3xl md:text-4xl lg:text-5xl mt-10 mb-4">
-              Our Digital Marketing <span className="gradient-text">Agency Services</span>
+              Our Digital Marketing <span className="gradient-text">Services</span>
             </h2>
             <p className="mt-4 text-center text-muted-foreground max-w-4xl mx-auto text-sm sm:text-base md:text-lg leading-relaxed">
               We combine strategy, creativity, and data to build digital experiences that strengthen your brand and

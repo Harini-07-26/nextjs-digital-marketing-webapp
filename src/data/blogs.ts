@@ -825,7 +825,7 @@ export const blogPosts: BlogPost[] = [
             },
             {
               type: 'paragraph',
-              text: 'At Growth Voice, we believe the future of digital marketing belongs to businesses that combine technology, creativity, and smart strategies to achieve sustainable growth. Start exploring AI-powered digital marketing today and prepare your business for the opportunities of 2027.'
+              text: 'At GrowthVoice, we believe the future of digital marketing belongs to businesses that combine technology, creativity, and smart strategies to achieve sustainable growth. Start exploring AI-powered digital marketing today and prepare your business for the opportunities of 2027.'
             }
           ]
         }

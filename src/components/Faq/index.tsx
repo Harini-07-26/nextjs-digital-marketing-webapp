@@ -70,7 +70,7 @@ const FAQSection = () => {
               Question? <span className="gradient-text">Look here</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Everything you need to know about working with Growth Voice. Can't find the answer? Our team is online.
+              Everything you need to know about working with GrowthVoice. Can't find the answer? Our team is online.
             </p>
           </ScrollReveal>
         </div>
@@ -103,7 +103,11 @@ const FAQSection = () => {
                             isOpen ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'
                           }`}
                         >
-                          {isOpen ? <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+                          {isOpen ? (
+                            <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                          ) : (
+                            <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                          )}
                         </span>
                       </button>
 
@@ -116,7 +120,9 @@ const FAQSection = () => {
                             transition={{ duration: 0.3, ease: 'easeInOut' }}
                           >
                             <div className="border-t border-border/60 px-4 sm:px-6 pb-4 sm:pb-5 pt-3">
-                              <p className="text-muted-foreground text-xs sm:text-sm md:text-base leading-relaxed">{faq.answer}</p>
+                              <p className="text-muted-foreground text-xs sm:text-sm md:text-base leading-relaxed">
+                                {faq.answer}
+                              </p>
                             </div>
                           </motion.div>
                         )}
@@ -140,7 +146,9 @@ const FAQSection = () => {
                   <div className="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-primary/15">
                     <MessageCircle className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
                   </div>
-                  <h3 className="mt-4 sm:mt-5 font-display text-lg sm:text-xl font-bold text-foreground">You have different questions?</h3>
+                  <h3 className="mt-4 sm:mt-5 font-display text-lg sm:text-xl font-bold text-foreground">
+                    You have different questions?
+                  </h3>
                   <p className="mt-2 text-xs sm:text-sm text-muted-foreground">
                     Our team will answer all your questions. We ensure a quick response.
                   </p>
