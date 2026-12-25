@@ -7,14 +7,14 @@ import BlogListClient from '@/src/components/blog/BlogListClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Blogs & Insights | Digital Marketing Agency in Chennai',
+  title: 'Blogs & Insights | GrowthVoice',
   description:
     'Explore the latest trends, strategies, and insights in Digital Marketing, AI-Driven Marketing, SEO, AEO, GEO, Content Strategy, Social Media Growth, Paid Advertising, Influencer Marketing, Marketing Automation, and Customer Engagement.',
   alternates: {
     canonical: '/blog'
   },
   openGraph: {
-    title: 'Blogs & Insights',
+    title: 'Blogs & Insights | GrowthVoice',
     description:
       'Explore the latest trends, strategies, and insights in Digital Marketing, AI-Driven Marketing, SEO, AEO, GEO, Content Strategy, Social Media Growth, Paid Advertising, Influencer Marketing, Marketing Automation, and Customer Engagement.',
     type: 'website',
@@ -55,7 +55,7 @@ export default async function BlogListingPage() {
           <div className="inline-flex items-center justify-center">
             <span className="announcement-badge">
               <span className="glow-dot" />
-              Growth Voice Blogs
+              GrowthVoice Blogs
             </span>
           </div>
 

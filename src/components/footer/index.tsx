@@ -16,7 +16,7 @@ export function Footer() {
               <Link href="/" className="flex items-center gap-2 mb-6 group justify-center">
                 <Image
                   src="/logo.png"
-                  alt="Growth Voice Logo"
+                  alt="GrowthVoice Logo"
                   width={200}
                   height={200}
                   className="text-primary"
@@ -55,7 +55,7 @@ export function Footer() {
 
           <div className="border-t border-border/50 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-muted-foreground text-xs text-center md:text-left">
-              © {new Date().getFullYear()} Growth Voice Agency. All rights reserved.
+              © {new Date().getFullYear()} GrowthVoice Agency. All rights reserved.
             </p>
             <div className="flex gap-6">
               <a href="#" className="text-muted-foreground hover:text-foreground text-xs transition-colors">

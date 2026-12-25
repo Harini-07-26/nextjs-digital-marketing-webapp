@@ -50,7 +50,7 @@ const ComparisonSection = () => {
               More Than a Digital Marketing Agency : <span className="gradient-text">Your Growth Partner</span>
             </h2>
             <p className="text-sm sm:text-base md:text-lg mx-auto mt-4 max-w-xl text-muted-foreground">
-              See how Growth Voice stacks up against traditional marketing agencies.
+              See how GrowthVoice stacks up against traditional marketing agencies.
             </p>
           </div>
         </ScrollReveal>
@@ -70,7 +70,7 @@ const ComparisonSection = () => {
                     Traditional Agency
                   </span>
                   <span className="text-center font-display text-[11px] sm:text-sm font-bold text-primary">
-                    Growth Voice
+                    GrowthVoice
                   </span>
                 </div>
 
@@ -84,7 +84,9 @@ const ComparisonSection = () => {
                   >
                     <div className="group grid grid-cols-3 items-center border-b border-border/60 px-3 sm:px-6 py-3 sm:py-3.5 gap-2 transition-colors hover:bg-secondary/60">
                       <span className="text-xs sm:text-sm font-semibold text-foreground">{row.feature}</span>
-                      <span className="text-center text-[11px] sm:text-sm text-muted-foreground">{row.traditional}</span>
+                      <span className="text-center text-[11px] sm:text-sm text-muted-foreground">
+                        {row.traditional}
+                      </span>
                       <div className="flex justify-center">
                         <span className="rounded-lg bg-primary/15 border border-primary/30 px-2 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-sm font-semibold text-primary text-center">
                           {row.growthVoice}
@@ -116,7 +118,7 @@ const ComparisonSection = () => {
           <div className="animated-border-wrapper-subtle rounded-2xl p-[1.5px]">
             <div className="rounded-2xl bg-gradient-to-r from-primary/10 via-accent/5 to-primary/10 px-6 sm:px-8 py-10 text-center backdrop-blur-md">
               <h3 className="font-display text-2xl font-bold gradient-text sm:text-3xl">
-                Experience the Growth Voice difference for yourself
+                Experience the GrowthVoice difference for yourself
               </h3>
               <button className="btn-primary-gradient mt-6 inline-flex items-center gap-2 text-sm px-6 py-3">
                 Book a Strategy Call <ArrowRight className="h-4 w-4" />
