@@ -1,4 +1,6 @@
-import { useState, type ComponentType } from 'react';
+'use client';
+
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -253,7 +255,7 @@ const BrandButton = ({
         style={{
           width: size,
           height: size,
-          fontSize: size * (brand.short.length > 2 ? 0.26 : 0.34),
+          fontSize: Math.round(size * (brand.short.length > 2 ? 0.26 : 0.34)),
           background: highlighted
             ? `linear-gradient(140deg, hsl(${resolvedColor}), hsl(${resolvedColor} / 0.8))`
             : `linear-gradient(140deg, hsl(${brand.color} / 0.45), hsl(${brand.color} / 0.25))`,
@@ -314,8 +316,8 @@ const Ring = ({
   >
     {brands.map((brand, i) => {
       const angle = (i / brands.length) * Math.PI * 2 - Math.PI / 2;
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
+      const x = Number((Math.cos(angle) * radius).toFixed(2));
+      const y = Number((Math.sin(angle) * radius).toFixed(2));
       const isActive = selected?.name === brand.name;
       return (
         <div
@@ -337,16 +339,27 @@ const Ring = ({
 
 const BrandOrbit = () => {
   const [selected, setSelected] = useState<Brand | null>(null);
-  // Track container width so all pixel values scale with it
+  const orbitRef = useRef<HTMLDivElement | null>(null);
+  // Track container width after hydration so SSR and initial client render match
   const [orbitSize, setOrbitSize] = useState(560);
 
-  const setRef = (el: HTMLDivElement | null) => {
+  useEffect(() => {
+    const el = orbitRef.current;
     if (!el) return;
-    const update = () => setOrbitSize(Math.min(el.offsetWidth, 640));
+
+    const update = () => {
+      const next = Math.min(el.offsetWidth, 640);
+      if (next > 0) setOrbitSize(next);
+    };
+
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-  };
+
+    return () => {
+      ro.disconnect();
+    };
+  }, []);
 
   // Design baseline = 640px — everything scales proportionally from there
   const scale = orbitSize / 640;
@@ -369,7 +382,7 @@ const BrandOrbit = () => {
         </h2>
 
         {/* aspect-square keeps height = width so the orbit never clips vertically */}
-        <div ref={setRef} className="relative mx-auto mt-8 sm:mt-12 aspect-square w-full max-w-[640px]">
+        <div ref={orbitRef} className="relative mx-auto mt-8 sm:mt-12 aspect-square w-full max-w-[640px]">
           {/* orbit guides */}
           <div className="absolute left-1/2 top-1/2 h-[54%] w-[54%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-border/50" />
           <div className="absolute left-1/2 top-1/2 h-[88%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-border/30" />
