@@ -43,7 +43,7 @@ const serviceItems: ServiceMenuItem[] = [
   },
   {
     title: 'Social Media Marketing',
-    href: '/services#services-catalog',
+    href: '/services/social-media-marketing',
     icon: Megaphone
   },
   {

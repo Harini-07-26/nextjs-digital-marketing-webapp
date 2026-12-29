@@ -123,7 +123,8 @@ export const digitalMarketingServices: ServiceDetail[] = [
       'Short-Form Video & Visual Production',
       'Community Management & Engagement',
       'Paid Social Advertising & Audience Scaling'
-    ]
+    ],
+    dedicatedUrl: '/services/social-media-marketing'
   },
   {
     id: 'content-marketing',
